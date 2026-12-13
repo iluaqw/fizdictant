@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>ФизДиктант 9 — 23 формулы</title>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#764ba2">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ФизДиктант">
+
+<script>
+  document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">');
+  document.write('<scr'+'ipt src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"><\/scr'+'ipt>');
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; color: #222; }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  h1 { color: #fff; text-align: center; margin-bottom: 8px; font-size: 28px; }
+  .greeting { text-align: center; color: rgba(255,255,255,0.9); margin-bottom: 16px; font-size: 16px; display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .greeting button { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 4px 12px; border-radius: 15px; cursor: pointer; font-size: 13px; }
+  .greeting button:hover { background: rgba(255,255,255,0.3); }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; justify-content: center; }
+  .tab { padding: 10px 18px; background: rgba(255,255,255,0.9); border: none; border-radius: 25px; cursor: pointer; font-size: 15px; font-weight: 600; transition: 0.2s; }
+  .tab:hover { transform: translateY(-2px); }
+  .tab.active { background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+  .panel { background: #fff; border-radius: 16px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  .ref-item { padding: 12px 16px; border-bottom: 1px solid #eee; display: grid; grid-template-columns: 40px 1fr 1fr 40px; gap: 12px; align-items: center; }
+  .ref-item:last-child { border-bottom: none; }
+  .ref-num { color: #764ba2; font-weight: bold; }
+  .ref-name { font-weight: 500; }
+  .hard-btn { background: none; border: none; cursor: pointer; font-size: 20px; opacity: 0.3; transition: 0.2s; }
+  .hard-btn.active { opacity: 1; }
+  .hard-btn:hover { transform: scale(1.2); }
+  .card { perspective: 1000px; height: 260px; cursor: pointer; margin: 20px auto; max-width: 500px; }
+  .card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+  .card.flipped .card-inner { transform: rotateY(180deg); }
+  .card-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 16px; display: flex; align-items: center; justify-content: center; padding: 20px; text-align: center; font-size: 22px; }
+  .card-front { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; }
+  .card-back { background: #f5f5ff; transform: rotateY(180deg); color: #222; font-size: 28px; }
+  .controls { display: flex; justify-content: center; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+  button.action { padding: 10px 22px; border: none; border-radius: 25px; cursor: pointer; background: #764ba2; color: #fff; font-size: 15px; font-weight: 600; }
+  button.action:hover { background: #5a3780; }
+  button.action.green { background: #28a745; }
+  button.action.green:hover { background: #1e7e34; }
+  button.action.red { background: #dc3545; }
+  button.action.red:hover { background: #b02a37; }
+  .question { font-size: 20px; text-align: center; margin-bottom: 24px; font-weight: 600; }
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .option { padding: 18px; background: #f5f5ff; border: 2px solid transparent; border-radius: 12px; cursor: pointer; text-align: center; font-size: 18px; transition: 0.2s; }
+  .option:hover { border-color: #764ba2; }
+  .option.correct { background: #d4edda; border-color: #28a745; }
+  .option.wrong { background: #f8d7da; border-color: #dc3545; }
+  .progress { text-align: center; margin-bottom: 16px; color: #666; }
+  .katex { font-size: 1.1em; }
+  .cab-header { text-align: center; margin-bottom: 24px; }
+  .cab-header h2 { color: #764ba2; margin-bottom: 8px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .stat-card { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; padding: 16px; border-radius: 12px; text-align: center; }
+  .stat-value { font-size: 28px; font-weight: bold; margin-bottom: 4px; }
+  .stat-label { font-size: 13px; opacity: 0.9; }
+  .progress-bar { background: #eee; height: 12px; border-radius: 6px; overflow: hidden; margin: 8px 0 20px; }
+  .progress-fill { background: linear-gradient(90deg, #28a745, #20c997); height: 100%; transition: width 0.5s; }
+  .cab-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .cab-table th, .cab-table td { padding: 10px; text-align: left; border-bottom: 1px solid #eee; }
+  .cab-table th { background: #f5f5ff; color: #764ba2; }
+  .cab-table tr.hard-row { background: #fff8e1; }
+  .mini-bar { display: inline-block; width: 60px; height: 8px; background: #eee; border-radius: 4px; overflow: hidden; vertical-align: middle; }
+  .mini-bar-fill { height: 100%; background: #28a745; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 100; }
+  .modal { background: #fff; padding: 30px; border-radius: 16px; max-width: 400px; width: 90%; text-align: center; }
+  .modal h2 { color: #764ba2; margin-bottom: 16px; }
+  .modal input { width: 100%; padding: 12px; font-size: 16px; border: 2px solid #ddd; border-radius: 10px; margin-bottom: 16px; }
+  .modal input:focus { outline: none; border-color: #764ba2; }
+  .install-banner { background: rgba(255,255,255,0.95); border-radius: 12px; padding: 14px 18px; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+  .install-banner .ico { font-size: 28px; }
+  .install-banner .txt { flex: 1; font-size: 14px; }
+  .install-banner .txt b { color: #764ba2; }
+  .install-banner button { background: #764ba2; color: #fff; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 14px; }
+  .install-banner .close { background: none; color: #999; font-size: 20px; padding: 0 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📘 ФизДиктант 9 — 23 формулы</h1>
+  <div class="greeting" id="greeting"></div>
+  <div class="install-banner" id="installBanner" style="display:none;">
+    <div class="ico">📲</div>
+    <div class="txt"><b>Установить приложение</b><br>Работает офлайн, без рекламы</div>
+    <button id="installBtn">Установить</button>
+    <button class="close" onclick="closeInstall()">×</button>
+  </div>
+  <div class="tabs">
+    <button class="tab active" data-mode="ref">📖 Справочник</button>
+    <button class="tab" data-mode="cards">🎴 Карточки</button>
+    <button class="tab" data-mode="test">❓ Тест</button>
+    <button class="tab" data-mode="dict">✍️ Диктант</button>
+    <button class="tab" data-mode="cab">👤 Кабинет</button>
+  </div>
+  <div class="panel" id="panel"></div>
+</div>
+
+<div class="modal-bg" id="nameModal" style="display:none;">
+  <div class="modal">
+    <h2>👋 Привет! Как тебя зовут?</h2>
+    <input type="text" id="nameInput" placeholder="Твоё имя" maxlength="30">
+    <button class="action" onclick="saveName()">Начать обучение</button>
+  </div>
+</div>
+
+<script>
+const formulas = [
+  { n:1,  name:"Расстояние между двумя точками", f:"l = |x_1 - x_2|" },
+  { n:2,  name:"Ускорение", f:"\\vec{a} = \\dfrac{\\vec{v}_к - \\vec{v}_н}{t}" },
+  { n:3,  name:"Проекция перемещения (равноускоренное движение)", f:"S_x = v_{0x} t + \\dfrac{a_x t^2}{2}" },
+  { n:4,  name:"Координата точки", f:"x = x_0 + v_{0x} t + \\dfrac{a_x t^2}{2}" },
+  { n:5,  name:"Период обращения", f:"T = \\dfrac{t}{N} = \\dfrac{1}{\\nu}" },
+  { n:6,  name:"Скорость по окружности", f:"v = \\dfrac{2\\pi R}{T}" },
+  { n:7,  name:"Центростремительное ускорение", f:"a_{ц.с.} = \\dfrac{v^2}{R}" },
+  { n:8,  name:"Второй закон Ньютона", f:"\\vec{F} = m\\vec{a}" },
+  { n:9,  name:"Третий закон Ньютона", f:"\\vec{F}_1 = -\\vec{F}_2" },
+  { n:10, name:"Сила всемирного тяготения", f:"F = G \\dfrac{m_1 m_2}{r^2}" },
+  { n:11, name:"Сила упругости (закон Гука)", f:"F_{упр} = k \\Delta x" },
+  { n:12, name:"Сила трения скольжения", f:"F_{тр} = \\mu N" },
+  { n:13, name:"Первая космическая скорость", f:"v = \\sqrt{gR} = \\sqrt{\\dfrac{GM}{R+h}}" },
+  { n:14, name:"Момент силы", f:"M = F \\cdot l" },
+  { n:15, name:"Импульс тела", f:"\\vec{p} = m \\vec{v}" },
+  { n:16, name:"Закон сохранения импульса", f:"\\vec{p}_1 + \\vec{p}_2 = \\vec{p}_1' + \\vec{p}_2'" },
+  { n:17, name:"Механическая работа", f:"A = F S \\cos\\alpha" },
+  { n:18, name:"Работа силы тяжести", f:"A = mgh_1 - mgh_2" },
+  { n:19, name:"Работа силы упругости", f:"A = \\dfrac{kx_1^2}{2} - \\dfrac{kx_2^2}{2}" },
+  { n:20, name:"Мощность", f:"N = \\dfrac{A}{t} = F v \\cos\\alpha" },
+  { n:21, name:"Кинетическая энергия", f:"E_к = \\dfrac{mv^2}{2}" },
+  { n:22, name:"Потенциальная энергия", f:"E_п = mgh" },
+  { n:23, name:"Закон сохранения энергии", f:"E_{к1} + E_{п1} = E_{к2} + E_{п2}" }
+];
+
+const STORAGE_KEY = 'fizdictant_v2';
+function loadData() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) return JSON.parse(raw);
+  return { name:'', progress:{}, hard:[], stats:{testsPassed:0,dictPassed:0,bestTest:0,bestDict:0}, installDismissed:false };
+}
+function saveData() { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+let data = loadData();
+formulas.forEach(f => { if (!data.progress[f.n]) data.progress[f.n] = { seen:0, correct:0, lastSeen:0 }; });
+saveData();
+
+function renderGreeting() {
+  const g = document.getElementById('greeting');
+  if (!data.name) {
+    g.innerHTML = '';
+    document.getElementById('nameModal').style.display = 'flex';
+    setTimeout(() => document.getElementById('nameInput').focus(), 100);
+  } else {
+    const hour = new Date().getHours();
+    const greetText = hour < 12 ? 'Доброе утро' : hour < 18 ? 'Добрый день' : 'Добрый вечер';
+    g.innerHTML = `${greetText}, <b>${data.name}</b>! <button onclick="changeName()">Сменить имя</button>`;
+  }
+}
+function saveName() {
+  const name = document.getElementById('nameInput').value.trim();
+  if (!name) return;
+  data.name = name; saveData();
+  document.getElementById('nameModal').style.display = 'none';
+  renderGreeting();
+}
+function changeName() {
+  document.getElementById('nameInput').value = data.name;
+  document.getElementById('nameModal').style.display = 'flex';
+}
+
+const panel = document.getElementById('panel');
+let currentMode = 'ref', cardIdx = 0, testQueue = [], testIdx = 0, score = 0;
+
+function renderF(tex) {
+  try { return katex.renderToString(tex, { throwOnError: false }); }
+  catch(e) { return tex; }
+}
+function recordResult(n, correct) {
+  const p = data.progress[n];
+  p.seen++; if (correct) p.correct++;
+  p.lastSeen = Date.now(); saveData();
+}
+
+document.querySelectorAll('.tab').forEach(t => {
+  t.onclick = () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    currentMode = t.dataset.mode;
+    initMode();
+  };
+});
+
+function initMode() {
+  if (!data.name && currentMode !== 'cab') { renderGreeting(); return; }
+  if (currentMode === 'ref') renderRef();
+  if (currentMode === 'cards') { cardIdx = 0; renderCard(); }
+  if (currentMode === 'test')  { shuffle(); testIdx = 0; score = 0; renderTest(); }
+  if (currentMode === 'dict')  { shuffle(); testIdx = 0; score = 0; renderDict(); }
+  if (currentMode === 'cab') renderCabinet();
+}
+
+function renderRef() {
+  panel.innerHTML = formulas.map(f => {
+    const isHard = data.hard.includes(f.n);
+    return `<div class="ref-item">
+      <div class="ref-num">${f.n}.</div>
+      <div class="ref-name">${f.name}</div>
+      <div>${renderF(f.f)}</div>
+      <button class="hard-btn ${isHard?'active':''}" onclick="toggleHard(${f.n})" title="Отметить как трудную">⭐</button>
+    </div>`;
+  }).join('');
+}
+function toggleHard(n) {
+  const idx = data.hard.indexOf(n);
+  if (idx >= 0) data.hard.splice(idx, 1); else data.hard.push(n);
+  saveData(); renderRef();
+}
+
+function renderCard() {
+  const f = formulas[cardIdx];
+  const p = data.progress[f.n];
+  const isHard = data.hard.includes(f.n);
+  panel.innerHTML = `
+    <div class="progress">Карточка ${cardIdx+1} из ${formulas.length} ${isHard?'⭐':''}</div>
+    <div class="card" id="card">
+      <div class="card-inner">
+        <div class="card-face card-front">${f.name}</div>
+        <div class="card-face card-back">${renderF(f.f)}</div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="action" onclick="navCard(-1)">← Назад</button>
+      <button class="action" onclick="document.getElementById('card').classList.toggle('flipped')">Перевернуть</button>
+      <button class="action green" onclick="markCard(true)">✓ Знаю</button>
+      <button class="action red" onclick="markCard(false)">✗ Не знаю</button>
+      <button class="action" onclick="navCard(1)">Далее →</button>
+    </div>
+    <div style="text-align:center;color:#888;font-size:13px;margin-top:12px;">
+      Показов: ${p.seen} · Верно: ${p.correct}
+    </div>`;
+  document.getElementById('card').onclick = e => {
+    if (e.target.tagName !== 'BUTTON') document.getElementById('card').classList.toggle('flipped');
+  };
+}
+function navCard(d) { cardIdx = (cardIdx + d + formulas.length) % formulas.length; renderCard(); }
+function markCard(correct) { recordResult(formulas[cardIdx].n, correct); navCard(1); }
+
+function shuffle() { testQueue = [...formulas].sort(() => Math.random() - 0.5); }
+function renderTest() {
+  if (testIdx >= testQueue.length) {
+    const pct = Math.round(score/testQueue.length*100);
+    if (score > data.stats.bestTest) data.stats.bestTest = score;
+    data.stats.testsPassed++; saveData();
+    panel.innerHTML = `<div class="question">🎉 Тест завершён!<br>Результат: ${score} из ${testQueue.length} (${pct}%)</div>
+      <div class="controls"><button class="action" onclick="initMode()">Пройти ещё раз</button></div>`;
+    return;
+  }
+  const q = testQueue[testIdx];
+  const wrongs = formulas.filter(x => x.n !== q.n).sort(() => Math.random()-0.5).slice(0,3);
+  const options = [q, ...wrongs].sort(() => Math.random()-0.5);
+  panel.innerHTML = `
+    <div class="progress">Вопрос ${testIdx+1} из ${testQueue.length} · Правильных: ${score}</div>
+    <div class="question">${q.name}</div>
+    <div class="options">
+      ${options.map(o => `<div class="option" data-n="${o.n}" data-correct="${o.n===q.n}">${renderF(o.f)}</div>`).join('')}
+    </div>`;
+  panel.querySelectorAll('.option').forEach(el => {
+    el.onclick = () => {
+      const correct = el.dataset.correct === 'true';
+      el.classList.add(correct ? 'correct' : 'wrong');
+      recordResult(q.n, correct);
+      if (correct) score++;
+      panel.querySelectorAll('.option').forEach(o => o.onclick = null);
+      setTimeout(() => { testIdx++; renderTest(); }, 900);
+    };
+  });
+}
+
+function renderDict() {
+  if (testIdx >= testQueue.length) {
+    if (score > data.stats.bestDict) data.stats.bestDict = score;
+    data.stats.dictPassed++; saveData();
+    panel.innerHTML = `<div class="question">🎉 Диктант завершён!<br>Правильно: ${score} из ${testQueue.length}</div>
+      <div class="controls"><button class="action" onclick="initMode()">Пройти ещё раз</button></div>`;
+    return;
+  }
+  const q = testQueue[testIdx];
+  panel.innerHTML = `
+    <div class="progress">Формула ${testIdx+1} из ${testQueue.length} · Правильных: ${score}</div>
+    <div class="question">${q.name}</div>
+    <p style="text-align:center;color:#666;margin-bottom:16px;">Введите формулу (например: <code>F = m a</code>)</p>
+    <input id="dictInput" type="text" style="width:100%;padding:12px;font-size:18px;border:2px solid #ddd;border-radius:10px;" placeholder="Ваш ответ...">
+    <div class="controls">
+      <button class="action" onclick="checkDict()">Проверить</button>
+      <button class="action" onclick="showDictAnswer()">Показать ответ</button>
+      <button class="action" onclick="testIdx++; renderDict()">Пропустить →</button>
+    </div>
+    <div id="dictFeedback" style="margin-top:16px;text-align:center;"></div>`;
+  document.getElementById('dictInput').focus();
+  document.getElementById('dictInput').onkeydown = e => { if (e.key === 'Enter') checkDict(); };
+}
+function checkDict() {
+  const q = testQueue[testIdx];
+  const ans = document.getElementById('dictInput').value.trim().toLowerCase().replace(/\s+/g,'');
+  const correct = q.f.replace(/\s+/g,'').toLowerCase();
+  const keyMatch = ans.length > 3 && correct.includes(ans.slice(0,5));
+  const fb = document.getElementById('dictFeedback');
+  recordResult(q.n, keyMatch);
+  if (keyMatch) { fb.innerHTML = `<div style="color:#28a745;font-weight:600;">✓ Верно!</div>`; score++; }
+  else { fb.innerHTML = `<div style="color:#dc3545;">✗ Правильный ответ: ${renderF(q.f)}</div>`; }
+  setTimeout(() => { testIdx++; renderDict(); }, 1800);
+}
+function showDictAnswer() {
+  const q = testQueue[testIdx];
+  recordResult(q.n, false);
+  document.getElementById('dictFeedback').innerHTML = `<div>Ответ: ${renderF(q.f)}</div>`;
+}
+
+function renderCabinet() {
+  const totalSeen = Object.values(data.progress).reduce((s,p)=>s+p.seen,0);
+  const totalCorrect = Object.values(data.progress).reduce((s,p)=>s+p.correct,0);
+  const learnedCount = formulas.filter(f => data.progress[f.n].correct >= 3).length;
+  const accuracy = totalSeen ? Math.round(totalCorrect/totalSeen*100) : 0;
+  panel.innerHTML = `
+    <div class="cab-header">
+      <h2>👤 Личный кабинет</h2>
+      <p style="color:#666;">Ученик: <b>${data.name || '—'}</b></p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-value">${learnedCount}/23</div><div class="stat-label">Выучено формул</div></div>
+      <div class="stat-card"><div class="stat-value">${accuracy}%</div><div class="stat-label">Точность ответов</div></div>
+      <div class="stat-card"><div class="stat-value">${data.stats.testsPassed}</div><div class="stat-label">Тестов пройдено</div></div>
+      <div class="stat-card"><div class="stat-value">${data.stats.dictPassed}</div><div class="stat-label">Диктантов сдано</div></div>
+      <div class="stat-card"><div class="stat-value">${data.stats.bestTest}/23</div><div class="stat-label">Рекорд в тесте</div></div>
+      <div class="stat-card"><div class="stat-value">${data.stats.bestDict}/23</div><div class="stat-label">Рекорд в диктанте</div></div>
+    </div>
+    <div style="margin-bottom:8px;font-weight:600;">Общий прогресс: ${learnedCount} из 23 формул</div>
+    <div class="progress-bar"><div class="progress-fill" style="width:${(learnedCount/23*100).toFixed(1)}%"></div></div>
+    <h3 style="margin-bottom:12px;color:#764ba2;">📊 Прогресс по каждой формуле</h3>
+    <table class="cab-table">
+      <thead><tr><th>№</th><th>Название</th><th>Показов</th><th>Верно</th><th>Точность</th><th>⭐</th></tr></thead>
+      <tbody>
+        ${formulas.map(f => {
+          const p = data.progress[f.n];
+          const acc = p.seen ? Math.round(p.correct/p.seen*100) : 0;
+          const isHard = data.hard.includes(f.n);
+          return `<tr class="${isHard?'hard-row':''}">
+            <td>${f.n}</td><td>${f.name}</td><td>${p.seen}</td><td>${p.correct}</td>
+            <td><div class="mini-bar"><div class="mini-bar-fill" style="width:${acc}%"></div></div> ${acc}%</td>
+            <td><button class="hard-btn ${isHard?'active':''}" onclick="toggleHardCab(${f.n})">⭐</button></td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+    ${data.hard.length ? `
+      <h3 style="margin:24px 0 12px;color:#764ba2;">⭐ Трудные формулы (${data.hard.length})</h3>
+      <ul style="padding-left:20px;">
+        ${data.hard.map(n => { const f = formulas.find(x => x.n === n); return `<li style="margin-bottom:6px;"><b>${f.n}.</b> ${f.name} — ${renderF(f.f)}</li>`; }).join('')}
+      </ul>` : ''}
+    <div class="controls" style="margin-top:24px;">
+      <button class="action red" onclick="resetProgress()">🗑 Сбросить весь прогресс</button>
+    </div>`;
+}
+function toggleHardCab(n) { toggleHard(n); renderCabinet(); }
+function resetProgress() {
+  if (!confirm('Вы уверены? Весь прогресс будет удалён!')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  data = loadData();
+  formulas.forEach(f => { if (!data.progress[f.n]) data.progress[f.n] = { seen:0, correct:0, lastSeen:0 }; });
+  saveData(); renderGreeting(); renderCabinet();
+}
+
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (!data.installDismissed) showInstallBanner();
+});
+function showInstallBanner() { document.getElementById('installBanner').style.display = 'flex'; }
+function closeInstall() { document.getElementById('installBanner').style.display = 'none'; data.installDismissed = true; saveData(); }
+document.getElementById('installBtn').onclick = async () => {
+  if (!deferredPrompt) { alert('На iOS: нажмите «Поделиться» → «На экран «Домой»'); return; }
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  if (outcome === 'accepted') closeInstall();
+  deferredPrompt = null;
+};
+window.addEventListener('appinstalled', () => { closeInstall(); console.log('✅ PWA установлено'); });
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(r => console.log('✅ SW зарегистрирован:', r.scope))
+      .catch(e => console.warn('⚠️ SW не зарегистрирован:', e));
+  });
+}
+
+window.addEventListener('load', () => { renderGreeting(); initMode(); });
+</script>
+</body>
+</html>
